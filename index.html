@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="font-family:Arial;background:#f3faf5;padding:40px;">
+
+<div style="max-width:500px;margin:auto;background:white;padding:30px;border-radius:10px;border-top:5px solid #2e7d32;">
+
+<h2 style="color:#2e7d32;text-align:center;">
+교육에 적극적인 참여 감사합니다.
+</h2>
+
+<form id="surveyForm">
+
+<label>작성자 이름</label><br>
+<input type="text" id="name" required style="width:100%;margin-bottom:10px;"><br>
+
+<label>참여일</label><br>
+<input type="date" id="date" required style="width:100%;margin-bottom:10px;"><br>
+
+<label>과정명</label><br>
+<input type="text" id="course" required style="width:100%;margin-bottom:10px;"><br>
+
+<label>새롭게 알게 된 점</label><br>
+<textarea id="learned" required style="width:100%;margin-bottom:10px;"></textarea><br>
+
+<label>소감</label><br>
+<textarea id="impression" required style="width:100%;margin-bottom:10px;"></textarea><br>
+
+<label>꼭 적용하고 싶은 점</label><br>
+<textarea id="apply" required style="width:100%;margin-bottom:20px;"></textarea><br>
+
+<button type="button" onclick="submitForm()" style="width:100%;padding:10px;background:#2e7d32;color:white;border:none;">
+설문 제출
+</button>
+
+</form>
+
+<div id="result" style="margin-top:20px;color:#2e7d32;"></div>
+
+</div>
+
+<script>
+function submitForm() {
+
+  const data = {
+    name: document.getElementById("name").value,
+    date: document.getElementById("date").value,
+    course: document.getElementById("course").value,
+    learned: document.getElementById("learned").value,
+    impression: document.getElementById("impression").value,
+    apply: document.getElementById("apply").value
+  };
+
+  google.script.run
+    .withSuccessHandler(function(response) {
+
+      if (response === "SUCCESS") {
+        document.getElementById("surveyForm").style.display = "none";
+        document.getElementById("result").innerHTML =
+          "🌿 다음 교육에 또 만나요~<br>응답이 정상적으로 저장되었습니다.";
+      } else {
+        document.getElementById("result").innerHTML =
+          "❌ 오류 발생: " + response;
+      }
+
+    })
+    .saveSurvey(data);
+}
+</script>
+
+</body>
+</html>
